@@ -83,4 +83,18 @@ public class OSSAliyunFileStorageService {
 
     }
 
+    /**
+     * 根据url从oss中下载文件
+     */
+    public InputStream download(String pathUrl) {
+        // 封装了oss的前缀  https://bucketName.endpoint区域路径/
+        String prefix = "https://"+aliOssConfigProperties.getBucketName()+"."+
+                aliOssConfigProperties.getEndpoint()+"/";
+        // 替换操作  文件名称
+        String key = pathUrl.replace(prefix, "");
+
+        //下载操作需要两个参数  bucketName  文件名称
+        return ossClient.getObject(aliOssConfigProperties.getBucketName(), key).getObjectContent();
+    }
+
 }

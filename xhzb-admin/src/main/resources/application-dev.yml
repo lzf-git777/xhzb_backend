@@ -19,8 +19,9 @@ server:
 # 日志配置
 logging:
   level:
-    com.xhzb: debug
-    org.springframework: warn
+    com.xhzb: debug # 业务日志
+    org.springframework: warn # spring系统日志
+    org.springframework.ai: debug # ai对话的日志级别  未来到了线上可以调整成为info级别
 
 # Spring配置
 spring:
@@ -31,6 +32,24 @@ spring:
       chat:
         options:
           model: qwen4-max
+
+      embedding:
+        options:
+          model: qwen3.7-text-embedding
+          dimensions: 1024    # 256-2560
+
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:7b
+
+    deepseek:
+      api-key: sk-680314273f11425bb3a4151ebf1c6ad1
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-flash
   # 资源信息
   messages:
     # 国际化资源文件路径
@@ -83,7 +102,7 @@ springdoc:
       packages-to-scan: com.xhzb
 # oss的配置，要根据自己实际情况来进行修改
 oss:
-  endpoint: oss-cn-beijing.aliyuncs.com
-  accessKeyId: ${OSS_ACCESS_KEY_ID}
-  accessKeySecret: ${OSS_ACCESS_KEY_SECRET}
-  bucketName: heima-qk308
+  endpoint: oss-cn-hangzhou.aliyuncs.com
+  accessKeyId: 9412274
+  accessKeySecret: sk-ws-H.XLDHHPL.BxfK.MEUCIQDxSyNestdfU9wpfFC1c2_WOXTfCY4RxKuk2I6GJ60IBAIgLtKZJM1jovYIRZrdVK583rM_apZ0Di5DKp17ttkS5Wc
+  bucketName: heima-qk308-java

@@ -199,6 +199,7 @@
             </dependency>
 
             <!-- SpringAI坐标，版本统一管理-->
+<!--            1.1.8 版本早期版本-->
             <dependency>
                 <groupId>org.springframework.ai</groupId>
                 <artifactId>spring-ai-bom</artifactId>
