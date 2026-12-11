@@ -27,7 +27,7 @@ target/
 
 ### JRebel ###
 rebel.xml
-
+application-dev.yml
 ### NetBeans ###
 nbproject/private/
 build/*
@@ -36,7 +36,7 @@ dist/
 node_modules/
 nbdist/
 .nb-gradle/
-
+xhzb-admin/src/main/resources/
 ######################################################################
 # Others
 *.log
