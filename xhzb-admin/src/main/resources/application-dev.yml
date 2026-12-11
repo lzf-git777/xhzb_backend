@@ -27,7 +27,7 @@ logging:
 spring:
   ai:
     openai:
-      api-key: sk-ws-H.PHRDPDM.mn0E.MEUCIQChxwsgi52edU7QPuxVougG2SEUKWWCtbodH0fWBpCCPgIgbq2nlyr1nUNKoQX7d_7AMu_R6SL2Mfaj9NlVRV3Rbe8  #读取环境变量中的api key
+      api-key: sgi52edU7QPuxVougG2SEUKWWCtbodH0fWBpCCPgIgbq2nlyr1nUNKoQX7d_7AMu_R6SL2Mfaj9NlVRV3Rbe8  #读取环境变量中的api key
       base-url: https://dashscope.aliyuncs.com/compatible-mode
       chat:
         options:
@@ -45,7 +45,7 @@ spring:
           model: qwen2.5:7b
 
     deepseek:
-      api-key: sk-680314273f11425bb3a4151ebf1c6ad1
+      api-key: sk-680314273f11425bb3a4151e
       base-url: https://api.deepseek.com
       chat:
         options:
@@ -103,6 +103,6 @@ springdoc:
 # oss的配置，要根据自己实际情况来进行修改
 oss:
   endpoint: oss-cn-hangzhou.aliyuncs.com
-  accessKeyId: 9412274
-  accessKeySecret: sk-ws-H.XLDHHPL.BxfK.MEUCIQDxSyNestdfU9wpfFC1c2_WOXTfCY4RxKuk2I6GJ60IBAIgLtKZJM1jovYIRZrdVK583rM_apZ0Di5DKp17ttkS5Wc
+  accessKeyId: 94122
+  accessKeySecret: stdfU9wpfFC1c2_WOXTfCY4RxKuk2I6GJ60IBAIgLtKZJM1jovYIRZrdVK583rM_apZ0Di5DKp17ttkS5Wc
   bucketName: heima-qk308-java

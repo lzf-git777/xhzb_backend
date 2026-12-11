@@ -54,7 +54,7 @@ public class SpringAIConfig {
                 //向量的索引名称,默认就是spring-ai-index
                 .indexName("spring-ai-index")
                 // 设置存储进入redis是的统一前缀,默认是 embeding:
-                .prefix("doc308:")
+                .prefix("doc308:") // doc308:
                 // 应用启动自动创建索引 , 首次启动true,生产会自动关闭索引 需要设置成false
                 .initializeSchema(true)
                 .build();
