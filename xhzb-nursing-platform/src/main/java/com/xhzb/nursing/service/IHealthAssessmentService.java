@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.xhzb.nursing.domain.HealthAssessmentDataCollection;
 import com.xhzb.nursing.domain.HealthAssessmentReport;
 import com.xhzb.nursing.domain.dto.ElderAssessmentDto;
+import com.xhzb.nursing.domain.vo.ElderCheckInInfoVo;
 
 /**
  * 健康评估记录Service接口
@@ -76,4 +77,12 @@ public interface IHealthAssessmentService extends IService<HealthAssessment>
      * @return
      */
     HealthAssessmentReport findReportById(Long id);
+
+    /**
+     * 根据评估ID查询老人入住信息详情
+     *
+     * @param id 评估ID
+     * @return 老人入住信息
+     */
+    ElderCheckInInfoVo selectElderCheckInInfo(Long id);
 }

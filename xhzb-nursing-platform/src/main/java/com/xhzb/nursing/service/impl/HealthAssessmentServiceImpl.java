@@ -9,13 +9,16 @@ import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
+import com.xhzb.common.exception.ServiceException;
 import com.xhzb.common.utils.DateUtils;
 import com.xhzb.common.utils.PDFUtil;
 import com.xhzb.common.utils.SecurityUtils;
 import com.xhzb.nursing.constants.SystemConstants;
 import com.xhzb.nursing.domain.HealthAssessmentDataCollection;
 import com.xhzb.nursing.domain.HealthAssessmentReport;
+import com.xhzb.nursing.domain.dto.BasicInfo;
 import com.xhzb.nursing.domain.dto.ElderAssessmentDto;
+import com.xhzb.nursing.domain.vo.ElderCheckInInfoVo;
 import com.xhzb.nursing.domain.vo.ElderLevelResultVO;
 import com.xhzb.nursing.domain.vo.HealthReportResultVO;
 import com.xhzb.nursing.mapper.HealthAssessmentDataCollectionMapper;
@@ -307,6 +310,43 @@ public class HealthAssessmentServiceImpl extends ServiceImpl<HealthAssessmentMap
         LambdaQueryWrapper<HealthAssessmentReport> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(HealthAssessmentReport::getHealthAssessmentId , id);
         return healthAssessmentReportMapper.selectOne(wrapper);
+    }
+
+    /**
+     * 根据评估ID查询老人入住信息详情
+     * <p>
+     * 评估数据采集表与评估记录表共用同一个ID，基本信息以JSON形式存放在 basic_info 字段中。
+     * </p>
+     *
+     * @param id 评估ID
+     * @return 老人入住信息
+     */
+    @Override
+    public ElderCheckInInfoVo selectElderCheckInInfo(Long id) {
+        HealthAssessmentDataCollection collection = healthAssessmentDataCollectionMapper.selectById(id);
+        if (collection == null || collection.getBasicInfo() == null || collection.getBasicInfo().isEmpty()) {
+            throw new ServiceException("评估信息不存在");
+        }
+        BasicInfo basicInfo = JSONUtil.toBean(collection.getBasicInfo(), BasicInfo.class);
+
+        ElderCheckInInfoVo vo = new ElderCheckInInfoVo();
+        vo.setName(basicInfo.getElderName());
+        vo.setIdCardNo(basicInfo.getIdCard());
+        vo.setPhone(basicInfo.getElderContact());
+        vo.setNation(basicInfo.getNation());
+        vo.setEducationLevel(basicInfo.getEducationLevel());
+        vo.setSocialSecurityCard(basicInfo.getSocialSecurityCard());
+        vo.setLivingSituation(basicInfo.getLivingSituation());
+        vo.setReligiousBelief(basicInfo.getReligiousBelief());
+        vo.setEconomicSource(basicInfo.getEconomicSource());
+        vo.setMaritalStatus(basicInfo.getMaritalStatus());
+        vo.setMedicalPaymentMethod(basicInfo.getMedicalPaymentMethod());
+
+        HealthAssessment healthAssessment = healthAssessmentMapper.selectById(id);
+        if (healthAssessment != null) {
+            vo.setCoreSuggestion(healthAssessment.getCoreSuggestion());
+        }
+        return vo;
     }
 
     /*

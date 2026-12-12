@@ -60,6 +60,18 @@ public class RoomController extends BaseController
     }
 
     /**
+     * 查询房间数据（楼层、房间、价格）
+     */
+    @PreAuthorize("@ss.hasPermi('elder:room:query')")
+    @GetMapping("/one/{id}")
+    @Operation(summary = "查询房间数据（楼层、房间、价格）")
+    public AjaxResult getRoomDetail(@Schema(name = "房间ID", requiredMode = Schema.RequiredMode.REQUIRED)
+            @PathVariable("id") Long id)
+    {
+        return success(roomService.selectRoomDetailById(id));
+    }
+
+    /**
      * 获取房间详细信息
      */
     @PreAuthorize("@ss.hasPermi('elder:room:query')")

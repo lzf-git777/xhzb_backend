@@ -170,9 +170,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteRoomByIds" parameterType="String">
-        delete from room where id in 
+        delete from room where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
     </delete>
+
+    <select id="selectRoomDetailById" parameterType="Long"
+            resultType="com.xhzb.nursing.domain.vo.RoomVo">
+        select r.floor_id as floorId,
+               f.name     as floorName,
+               r.id       as roomId,
+               r.code     as code,
+               rt.price   as price
+        from room r
+                 left join floor f on f.id = r.floor_id
+                 left join room_type rt on rt.name = r.type_name
+        where r.id = #{id}
+    </select>
 </mapper>

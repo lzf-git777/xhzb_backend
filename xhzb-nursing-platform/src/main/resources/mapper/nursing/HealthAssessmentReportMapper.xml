@@ -188,9 +188,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteHealthAssessmentReportByIds" parameterType="String">
-        delete from health_assessment_report where id in 
+        delete from health_assessment_report where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
     </delete>
+
+    <update id="updateCheckInStatusByHealthAssessmentId">
+        update health_assessment_report
+        set check_in_status = #{checkInStatus},
+            update_time     = #{updateTime}
+        where health_assessment_id = #{healthAssessmentId}
+    </update>
 </mapper>

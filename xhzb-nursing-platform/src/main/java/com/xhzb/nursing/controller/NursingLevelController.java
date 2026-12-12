@@ -52,6 +52,17 @@ public class NursingLevelController extends BaseController
     }
 
     /**
+     * 查询所有启用的护理等级
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:nursingLevel:list')")
+    @GetMapping("/listAll")
+    @Operation(summary = "查询所有启用的护理等级")
+    public AjaxResult listAll()
+    {
+        return success(nursingLevelService.listAll());
+    }
+
+    /**
      * 获取护理等级详细信息
      */
     @PreAuthorize("@ss.hasPermi('nursing:nursingLevel:query')")

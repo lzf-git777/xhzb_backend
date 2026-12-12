@@ -104,4 +104,15 @@ public class RoomServiceImpl extends ServiceImpl<RoomMapper, Room> implements IR
         return roomMapper.selectByFloorIdWithNur(floorId);
     }
 
+    /**
+     * 查询房间详情（楼层、房间、价格）
+     *
+     * @param id 房间主键
+     * @return 房间详情
+     */
+    @Override
+    public RoomVo selectRoomDetailById(Long id) {
+        return roomMapper.selectRoomDetailById(id);
+    }
+
 }

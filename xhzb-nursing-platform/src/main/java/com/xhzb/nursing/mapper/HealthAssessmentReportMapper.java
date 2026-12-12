@@ -61,4 +61,16 @@ public interface HealthAssessmentReportMapper extends BaseMapper<HealthAssessmen
      * @return 结果
      */
     public int deleteHealthAssessmentReportByIds(String[] ids);
+
+    /**
+     * 根据健康评估ID更新入住状态
+     *
+     * @param healthAssessmentId 健康评估ID
+     * @param checkInStatus      入住状态：0-未入住，1-已入住
+     * @param updateTime         更新时间
+     * @return 结果
+     */
+    public int updateCheckInStatusByHealthAssessmentId(@org.apache.ibatis.annotations.Param("healthAssessmentId") Long healthAssessmentId,
+                                                       @org.apache.ibatis.annotations.Param("checkInStatus") Integer checkInStatus,
+                                                       @org.apache.ibatis.annotations.Param("updateTime") java.util.Date updateTime);
 }
