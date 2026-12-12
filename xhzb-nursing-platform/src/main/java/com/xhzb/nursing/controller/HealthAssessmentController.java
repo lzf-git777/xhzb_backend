@@ -116,11 +116,18 @@ public class HealthAssessmentController extends BaseController
     }
 
     /**
-     * AI评估
-     * @return
+     * AI评估接口
      */
-    @PostMapping("/assessmentData")
-    public AjaxResult assessmentData(@RequestBody ElderAssessmentDto dto){
+    @PreAuthorize("@ss.hasPermi('nursing:healthAssessment:assessmentData')")
+    @PostMapping("assessmentData")
+    @Operation(summary = "AI评估接口")
+    public AjaxResult assessmentData(@RequestBody ElderAssessmentDto dto)
+    {
         return success(healthAssessmentService.assessmentData(dto));
+    }
+
+    @GetMapping("report/{id}")
+    public AjaxResult findReportById(@PathVariable Long id){
+        return success(healthAssessmentService.findReportById(id));
     }
 }

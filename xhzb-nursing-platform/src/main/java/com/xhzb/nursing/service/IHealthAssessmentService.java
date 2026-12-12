@@ -4,6 +4,7 @@ import java.util.List;
 import com.xhzb.nursing.domain.HealthAssessment;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.xhzb.nursing.domain.HealthAssessmentDataCollection;
+import com.xhzb.nursing.domain.HealthAssessmentReport;
 import com.xhzb.nursing.domain.dto.ElderAssessmentDto;
 
 /**
@@ -69,4 +70,10 @@ public interface IHealthAssessmentService extends IService<HealthAssessment>
      */
     Long assessmentData(ElderAssessmentDto dto);
 
+    /**
+     * 查询评估详情的方法
+     * @param id
+     * @return
+     */
+    HealthAssessmentReport findReportById(Long id);
 }

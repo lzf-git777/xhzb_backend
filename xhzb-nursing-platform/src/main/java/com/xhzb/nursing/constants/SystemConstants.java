@@ -8,7 +8,7 @@ public class SystemConstants {
             """;
 
     public static final String user_prompt = """
-            ## 老人评估的的信息：
+            老人评估的的信息：
             - 日常生活活动分级：%s
             - 精神状态分级：%s
             - 感知觉与沟通分级：%s
@@ -55,9 +55,6 @@ public class SystemConstants {
             }}
             """;
 
-    /**
-     * 第二次AI交互的用户提示词（体检报告的智能分析）
-     */
     public static final String user_prompt2 = """
             请以一个专业医生的视角来分析这份体检报告，报告中包含了一些异常数据，我需要您对这些数据进行解读，并给出相应的健康建议。
             体检内容如下：

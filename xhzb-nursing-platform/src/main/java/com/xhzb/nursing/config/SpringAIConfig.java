@@ -21,25 +21,25 @@ import redis.clients.jedis.JedisPooled;
 @Configuration
 public class SpringAIConfig {
 
-    @Bean
-    public ChatClient chatClient(OpenAiChatModel openAiChatModel,
-                                 NursingProjectTool nursingProjectTool,
-                                 ChatMemory chatMemory, VectorStore vectorStore) {
-        //封装我的连接信息
-        return ChatClient
-                .builder(openAiChatModel)
-                .defaultTools(nursingProjectTool)
-                .defaultSystem(SystemConstants.prompt) // 给出系统提示词 // SystemMessage
-                .defaultAdvisors(new SimpleLoggerAdvisor(),// 日志
-                        MessageChatMemoryAdvisor.builder(chatMemory).build(), // 开启会话记忆功能
-                        QuestionAnswerAdvisor.builder(vectorStore)
-                                .searchRequest(SearchRequest.builder()
-                                        .similarityThreshold(0.5) // 匹配度
-                                        .topK(3) // 文档数
-                                        .build())
-                                .build())
-           .build();
-    }
+//    @Bean
+//    public ChatClient chatClient(OpenAiChatModel openAiChatModel,
+//                                 NursingProjectTool nursingProjectTool,
+//                                 ChatMemory chatMemory, VectorStore vectorStore) {
+//        //封装我的连接信息
+//        return ChatClient
+//                .builder(openAiChatModel)
+//                .defaultTools(nursingProjectTool)
+//                .defaultSystem(SystemConstants.prompt) // 给出系统提示词 // SystemMessage
+//                .defaultAdvisors(new SimpleLoggerAdvisor(),// 日志
+//                        MessageChatMemoryAdvisor.builder(chatMemory).build(), // 开启会话记忆功能
+//                        QuestionAnswerAdvisor.builder(vectorStore)
+//                                .searchRequest(SearchRequest.builder()
+//                                        .similarityThreshold(0.5) // 匹配度
+//                                        .topK(3) // 文档数
+//                                        .build())
+//                                .build())
+//           .build();
+//    }
 
     /*
     VectorStore 向量数据库统一的读写操作的抽象类
@@ -69,12 +69,12 @@ public class SpringAIConfig {
 //                .build();
 //    }
 
-//    @Bean
-//    public ChatClient chatClient(DeepSeekChatModel deepSeekChatModel){
-//        //封装我的连接信息
-//        return ChatClient
-//                .builder(deepSeekChatModel)
-//                .defaultSystem("我是黑马的小智,日薪28888,是传智最牛的存在") // 给出系统提示词 // SystemMessage
-//                .build();
-//    }
+    @Bean
+    public ChatClient chatClient(DeepSeekChatModel deepSeekChatModel){
+        //封装我的连接信息
+        return ChatClient
+                .builder(deepSeekChatModel)
+                .defaultSystem("你是一个健康评估专家，专门用来评估老人的健康情况") // 给出系统提示词 // SystemMessage
+                .build();
+    }
 }
